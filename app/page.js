@@ -95,7 +95,7 @@ export default function Home() {
             <div className="preview-head">
               <div>
                 <p className="small muted">Accepted this month · sample</p>
-                <p className="preview-total">$38,450</p>
+                <p className="preview-total">₹38,450</p>
               </div>
               <span className="pill-green">4 accepted</span>
             </div>
