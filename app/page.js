@@ -1,3 +1,5 @@
+import { CountUp } from "./components/Motion";
+
 const quotes = [
   { name: "Store rebuild", client: "Sample client A", stage: "Accepted" },
   { name: "Speed & security audit", client: "Sample client B", stage: "Accepted" },
@@ -81,7 +83,7 @@ function Check() {
 
 function Heading({ eyebrow, title, text, dark, center }) {
   return (
-    <div className={`heading ${center ? "heading-center" : ""}`}>
+    <div className={`heading ${center ? "heading-center" : ""}`} data-reveal>
       <p className={`eyebrow ${dark ? "eyebrow-dark" : ""}`}>{eyebrow}</p>
       <h2 className={dark ? "on-dark" : ""}>{title}</h2>
       {text && <p className={`lead ${dark ? "lead-dark" : ""}`}>{text}</p>}
@@ -98,26 +100,26 @@ export default function Home() {
       <section id="top" className="hero">
         <div className="hero-bg" aria-hidden="true" />
         <div className="container hero-inner">
-          <span className="badge"><span className="dot" />For web hosts &amp; agencies</span>
-          <h1>
+          <span className="badge enter" style={{ "--d": "0ms" }}><span className="dot" />For web hosts &amp; agencies</span>
+          <h1 className="enter" style={{ "--d": "90ms" }}>
             Website project quotes, <em className="serif">in minutes.</em>
           </h1>
-          <p className="lead hero-lead">
+          <p className="lead hero-lead enter" style={{ "--d": "180ms" }}>
             QuoteDesk turns client requests into priced, branded proposals. AI drafts every quote
             from your own service catalog — your team reviews and approves before anything
             reaches the client.
           </p>
-          <div className="btn-row center">
+          <div className="btn-row center enter" style={{ "--d": "270ms" }}>
             <a href="#cta" className="btn btn-primary btn-lg">
               Explore the demo <span aria-hidden="true" className="arrow">→</span>
             </a>
             <a href="#how" className="btn btn-ghost btn-lg">See how it works</a>
           </div>
-          <p className="hero-proof">AI drafts <span>·</span> People approve <span>·</span> Clients sign</p>
+          <p className="hero-proof enter" style={{ "--d": "360ms" }}>AI drafts <span>·</span> People approve <span>·</span> Clients sign</p>
         </div>
 
         <div className="container">
-          <div className="window">
+          <div className="window enter-window">
             <div className="window-bar">
               <span /><span /><span />
               <p className="window-url">app.quotedesk / pipeline</p>
@@ -129,13 +131,13 @@ export default function Home() {
                 <span className="pill-green">4 accepted</span>
                 <div className="bars" aria-hidden="true">
                   {bars.map((h, i) => (
-                    <span key={i} style={{ height: `${h}%` }} />
+                    <span key={i} style={{ height: `${h}%`, "--i": i }} />
                   ))}
                 </div>
               </div>
               <div className="window-list">
                 {quotes.map((q) => (
-                  <div key={q.name} className="quote-row">
+                  <div key={q.name} className="quote-row row-in" style={{ "--i": quotes.indexOf(q) }}>
                     <span className="avatar" aria-hidden="true">{q.name[0]}</span>
                     <div className="quote-meta">
                       <p className="strong">{q.name}</p>
@@ -160,12 +162,12 @@ export default function Home() {
           />
           <div className="bento">
             {features.map((f, i) => (
-              <article key={f.num} className={`bento-card ${i === 0 ? "bento-wide" : ""}`}>
+              <article key={f.num} className={`bento-card ${i === 0 ? "bento-wide" : ""}`} data-reveal style={{ "--d": `${i * 110}ms` }}>
                 <span className="bento-num">{f.num}</span>
                 <h3>{f.title}</h3>
                 <p className="muted">{f.body}</p>
                 {i === 0 && (
-                  <div className="catalog" aria-hidden="true">
+                  <div className="catalog" aria-hidden="true" data-reveal>
                     <div><span>Theme setup</span><span>6h</span></div>
                     <div><span>Product import</span><span>4.5h</span></div>
                     <div className="hl"><span>Payment gateway</span><span>3h</span></div>
@@ -183,8 +185,8 @@ export default function Home() {
         <div className="container stack">
           <Heading dark eyebrow="Request channels" title="Take requests wherever clients already ask" />
           <div className="grid-4">
-            {channels.map((c) => (
-              <article key={c.title} className="card-dark">
+            {channels.map((c, i) => (
+              <article key={c.title} className="card-dark" data-reveal style={{ "--d": `${i * 90}ms` }}>
                 <span className="icon-box"><Icon name={c.icon} /></span>
                 <h3>{c.title}</h3>
                 <p>{c.body}</p>
@@ -202,7 +204,7 @@ export default function Home() {
             title="Proposals clients actually read — and sign"
             text="The detailed layout carries everything a buyer needs to say yes. Prefer something shorter? Switch to the classic one-page layout."
           />
-          <div className="doc">
+          <div className="doc" data-reveal>
             <div className="doc-head">
               <span className="doc-logo" />
               <div>
@@ -211,8 +213,8 @@ export default function Home() {
               </div>
             </div>
             <ul className="checklist">
-              {proposal.map((p) => (
-                <li key={p}>
+              {proposal.map((p, i) => (
+                <li key={p} style={{ "--i": i }}>
                   <Check /> {p}
                 </li>
               ))}
@@ -230,9 +232,9 @@ export default function Home() {
             title="Every quote, one clear pipeline"
             text="Track work from first draft to delivered project on a dashboard, a drag-and-drop board, and win-rate analytics."
           />
-          <ol className="timeline">
+          <ol className="timeline" data-reveal>
             {stages.map((s) => (
-              <li key={s.n}>
+              <li key={s.n} style={{ "--i": s.n - 1 }}>
                 <span className="node">0{s.n}</span>
                 <span className="strong">{s.name}</span>
                 <span className="small muted">{s.note}</span>
@@ -250,10 +252,10 @@ export default function Home() {
             title="Estimates that get sharper with every project"
             text="Log the hours a project really took and QuoteDesk feeds them back into your catalog, so the next estimate for similar work starts closer to reality."
           />
-          <div className="stats">
-            {memory.map((m) => (
-              <div key={m.label} className="stat-item">
-                <p className="stat">{m.value}</p>
+          <div className="stats" data-reveal>
+            {memory.map((m, i) => (
+              <div key={m.label} className="stat-item" style={{ "--i": i }}>
+                <p className="stat"><CountUp value={m.value} /></p>
                 <p className="muted">{m.label}</p>
               </div>
             ))}
@@ -266,8 +268,8 @@ export default function Home() {
         <div className="container stack">
           <Heading eyebrow="Team & security" title="Built for teams that handle client data" />
           <div className="grid-4">
-            {security.map((x) => (
-              <article key={x.title} className="feature">
+            {security.map((x, i) => (
+              <article key={x.title} className="feature" data-reveal style={{ "--d": `${i * 90}ms` }}>
                 <span className="icon-box light"><Icon name={x.icon} /></span>
                 <h3>{x.title}</h3>
                 <p className="muted">{x.body}</p>
@@ -280,7 +282,7 @@ export default function Home() {
       {/* CTA */}
       <section id="pricing" className="section">
         <div id="cta" className="container">
-          <div className="cta">
+          <div className="cta" data-reveal>
             <div className="cta-glow" aria-hidden="true" />
             <h2>Send your next quote before the client&apos;s coffee <em className="serif">cools.</em></h2>
             <p>
