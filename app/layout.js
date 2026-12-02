@@ -1,0 +1,25 @@
+import { Inter, Space_Grotesk } from "next/font/google";
+import "./globals.css";
+import Nav from "./components/Nav";
+import Footer from "./components/Footer";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-grotesk" });
+
+export const metadata = {
+  title: "QuoteDesk — project quotes in minutes",
+  description:
+    "QuoteDesk turns client requests into priced, branded proposals drafted from your own service catalog.",
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" className={`${inter.variable} ${grotesk.variable}`}>
+      <body>
+        <Nav />
+        <main>{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}
