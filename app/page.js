@@ -12,10 +12,10 @@ const features = [
 ];
 
 const channels = [
-  { title: "Public request form", body: "Embed a form on your site and let prospects describe the project in their own words." },
-  { title: "Slack", body: "Turn a message in a client or sales channel into a draft quote without leaving Slack." },
-  { title: "Pasted briefs", body: "Drop in an email, RFP or meeting notes and get a structured scope back." },
-  { title: "AI assistants", body: "Start quotes straight from the chat assistants your team already works in." },
+  { title: "Public request form", body: "Embed a form on your site and let prospects describe the project in their own words.", icon: "form" },
+  { title: "Slack", body: "Turn a message in a client or sales channel into a draft quote without leaving Slack.", icon: "chat" },
+  { title: "Pasted briefs", body: "Drop in an email, RFP or meeting notes and get a structured scope back.", icon: "doc" },
+  { title: "AI assistants", body: "Start quotes straight from the chat assistants your team already works in.", icon: "spark" },
 ];
 
 const proposal = [
@@ -44,70 +44,108 @@ const memory = [
 ];
 
 const security = [
-  { title: "Roles & permissions", body: "Admins, estimators and viewers each see only what they need." },
-  { title: "Bring your own AI key", body: "Connect your own model API key to keep usage and billing in your account." },
-  { title: "Passwordless sign-in", body: "Magic-link login with optional two-factor authentication." },
-  { title: "Audit log", body: "Every edit, approval and send is recorded with who and when." },
+  { title: "Roles & permissions", body: "Admins, estimators and viewers each see only what they need.", icon: "users" },
+  { title: "Bring your own AI key", body: "Connect your own model API key to keep usage and billing in your account.", icon: "key" },
+  { title: "Passwordless sign-in", body: "Magic-link login with optional two-factor authentication.", icon: "lock" },
+  { title: "Audit log", body: "Every edit, approval and send is recorded with who and when.", icon: "list" },
 ];
 
-function Check() {
+const icons = {
+  form: <><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M8 9h8M8 13h8M8 17h4" /></>,
+  chat: <path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4 3v-3H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" />,
+  doc: <><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v4h4M10 12h5M10 16h5" /></>,
+  spark: <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z" />,
+  users: <><circle cx="9" cy="8" r="3" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M21 20c0-2.6-1.7-4.9-4-5.7" /></>,
+  key: <><circle cx="8" cy="15" r="4" /><path d="M11 12l8-8M16 7l3 3" /></>,
+  lock: <><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></>,
+  list: <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />,
+};
+
+function Icon({ name }) {
   return (
-    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-      <circle cx="10" cy="10" r="10" fill="#e0e3ff" />
-      <path d="M6 10.5l2.5 2.5L14 7.5" stroke="#3730a3" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    <svg className="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {icons[name]}
     </svg>
   );
 }
 
-function Heading({ eyebrow, title, text, dark }) {
+function Check() {
   return (
-    <div className="heading">
+    <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" className="check">
+      <circle cx="10" cy="10" r="10" fill="currentColor" />
+      <path d="M6 10.5l2.5 2.5L14 7.5" stroke="#fff" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Heading({ eyebrow, title, text, dark, center }) {
+  return (
+    <div className={`heading ${center ? "heading-center" : ""}`}>
       <p className={`eyebrow ${dark ? "eyebrow-dark" : ""}`}>{eyebrow}</p>
       <h2 className={dark ? "on-dark" : ""}>{title}</h2>
-      {text && <p className="lead">{text}</p>}
+      {text && <p className={`lead ${dark ? "lead-dark" : ""}`}>{text}</p>}
     </div>
   );
 }
+
+const bars = [38, 52, 44, 63, 58, 74, 69, 88];
 
 export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section id="top" className="section tint">
-        <div className="container row">
-          <div className="col gap-24">
-            <span className="badge">For web hosts &amp; agencies</span>
-            <h1>
-              Website project quotes, <span className="accent">in minutes</span>
-            </h1>
-            <p className="lead hero-lead">
-              QuoteDesk turns client requests into priced, branded proposals. AI drafts every quote
-              from your own service catalog — your team reviews and approves before anything
-              reaches the client.
-            </p>
-            <div className="btn-row">
-              <a href="#cta" className="btn btn-primary">Explore the demo</a>
-              <a href="#how" className="btn btn-outline">See how it works</a>
-            </div>
+      <section id="top" className="hero">
+        <div className="hero-bg" aria-hidden="true" />
+        <div className="container hero-inner">
+          <span className="badge"><span className="dot" />For web hosts &amp; agencies</span>
+          <h1>
+            Website project quotes, <em className="serif">in minutes.</em>
+          </h1>
+          <p className="lead hero-lead">
+            QuoteDesk turns client requests into priced, branded proposals. AI drafts every quote
+            from your own service catalog — your team reviews and approves before anything
+            reaches the client.
+          </p>
+          <div className="btn-row center">
+            <a href="#cta" className="btn btn-primary btn-lg">
+              Explore the demo <span aria-hidden="true" className="arrow">→</span>
+            </a>
+            <a href="#how" className="btn btn-ghost btn-lg">See how it works</a>
           </div>
+          <p className="hero-proof">AI drafts <span>·</span> People approve <span>·</span> Clients sign</p>
+        </div>
 
-          <div className="preview">
-            <div className="preview-head">
-              <div>
+        <div className="container">
+          <div className="window">
+            <div className="window-bar">
+              <span /><span /><span />
+              <p className="window-url">app.quotedesk / pipeline</p>
+            </div>
+            <div className="window-body">
+              <div className="window-summary">
                 <p className="small muted">Accepted this month · sample</p>
                 <p className="preview-total">₹38,450</p>
-              </div>
-              <span className="pill-green">4 accepted</span>
-            </div>
-            {quotes.map((q) => (
-              <div key={q.name} className="quote-row">
-                <div>
-                  <p className="strong">{q.name}</p>
-                  <p className="small muted">{q.client}</p>
+                <span className="pill-green">4 accepted</span>
+                <div className="bars" aria-hidden="true">
+                  {bars.map((h, i) => (
+                    <span key={i} style={{ height: `${h}%` }} />
+                  ))}
                 </div>
-                <span className="pill">{q.stage}</span>
               </div>
-            ))}
+              <div className="window-list">
+                {quotes.map((q) => (
+                  <div key={q.name} className="quote-row">
+                    <span className="avatar" aria-hidden="true">{q.name[0]}</span>
+                    <div className="quote-meta">
+                      <p className="strong">{q.name}</p>
+                      <p className="small muted">{q.client}</p>
+                    </div>
+                    <span className="pill">{q.stage}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -120,13 +158,20 @@ export default function Home() {
             title="From request to proposal — no spreadsheet required"
             text="One place for hosts and agencies to scope, price and send website work, with every number traced back to your catalog."
           />
-          <div className="cards">
-            {features.map((f) => (
-              <div key={f.num} className="card card-lg">
-                <div className="num-box">{f.num}</div>
+          <div className="bento">
+            {features.map((f, i) => (
+              <article key={f.num} className={`bento-card ${i === 0 ? "bento-wide" : ""}`}>
+                <span className="bento-num">{f.num}</span>
                 <h3>{f.title}</h3>
                 <p className="muted">{f.body}</p>
-              </div>
+                {i === 0 && (
+                  <div className="catalog" aria-hidden="true">
+                    <div><span>Theme setup</span><span>6h</span></div>
+                    <div><span>Product import</span><span>4.5h</span></div>
+                    <div className="hl"><span>Payment gateway</span><span>3h</span></div>
+                  </div>
+                )}
+              </article>
             ))}
           </div>
         </div>
@@ -134,14 +179,16 @@ export default function Home() {
 
       {/* Channels */}
       <section id="channels" className="section dark">
+        <div className="dark-glow" aria-hidden="true" />
         <div className="container stack">
           <Heading dark eyebrow="Request channels" title="Take requests wherever clients already ask" />
-          <div className="cards">
+          <div className="grid-4">
             {channels.map((c) => (
-              <div key={c.title} className="card card-dark">
+              <article key={c.title} className="card-dark">
+                <span className="icon-box"><Icon name={c.icon} /></span>
                 <h3>{c.title}</h3>
                 <p>{c.body}</p>
-              </div>
+              </article>
             ))}
           </div>
         </div>
@@ -149,21 +196,28 @@ export default function Home() {
 
       {/* Proposals */}
       <section className="section">
-        <div className="container row">
-          <div className="col">
-            <Heading
-              eyebrow="Proposals"
-              title="Proposals clients actually read — and sign"
-              text="The detailed layout carries everything a buyer needs to say yes. Prefer something shorter? Switch to the classic one-page layout."
-            />
+        <div className="container split">
+          <Heading
+            eyebrow="Proposals"
+            title="Proposals clients actually read — and sign"
+            text="The detailed layout carries everything a buyer needs to say yes. Prefer something shorter? Switch to the classic one-page layout."
+          />
+          <div className="doc">
+            <div className="doc-head">
+              <span className="doc-logo" />
+              <div>
+                <p className="strong">Proposal · Store rebuild</p>
+                <p className="small muted">Prepared for Sample client A</p>
+              </div>
+            </div>
+            <ul className="checklist">
+              {proposal.map((p) => (
+                <li key={p}>
+                  <Check /> {p}
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="col checklist">
-            {proposal.map((p) => (
-              <li key={p}>
-                <Check /> {p}
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -171,14 +225,15 @@ export default function Home() {
       <section id="how" className="section tint">
         <div className="container stack">
           <Heading
+            center
             eyebrow="Pipeline"
             title="Every quote, one clear pipeline"
             text="Track work from first draft to delivered project on a dashboard, a drag-and-drop board, and win-rate analytics."
           />
-          <ol className="stages">
+          <ol className="timeline">
             {stages.map((s) => (
               <li key={s.n}>
-                <span className="stage-num">0{s.n}</span>
+                <span className="node">0{s.n}</span>
                 <span className="strong">{s.name}</span>
                 <span className="small muted">{s.note}</span>
               </li>
@@ -189,17 +244,15 @@ export default function Home() {
 
       {/* Quote Memory */}
       <section className="section">
-        <div className="container row">
-          <div className="col">
-            <Heading
-              eyebrow="Quote Memory"
-              title="Estimates that get sharper with every project"
-              text="Log the hours a project really took and QuoteDesk feeds them back into your catalog, so the next estimate for similar work starts closer to reality."
-            />
-          </div>
-          <div className="col stats">
+        <div className="container stack">
+          <Heading
+            eyebrow="Quote Memory"
+            title="Estimates that get sharper with every project"
+            text="Log the hours a project really took and QuoteDesk feeds them back into your catalog, so the next estimate for similar work starts closer to reality."
+          />
+          <div className="stats">
             {memory.map((m) => (
-              <div key={m.label} className="card">
+              <div key={m.label} className="stat-item">
                 <p className="stat">{m.value}</p>
                 <p className="muted">{m.label}</p>
               </div>
@@ -212,12 +265,13 @@ export default function Home() {
       <section id="team" className="section soft">
         <div className="container stack">
           <Heading eyebrow="Team & security" title="Built for teams that handle client data" />
-          <div className="cards">
+          <div className="grid-4">
             {security.map((x) => (
-              <div key={x.title} className="card white">
+              <article key={x.title} className="feature">
+                <span className="icon-box light"><Icon name={x.icon} /></span>
                 <h3>{x.title}</h3>
                 <p className="muted">{x.body}</p>
-              </div>
+              </article>
             ))}
           </div>
         </div>
@@ -225,15 +279,18 @@ export default function Home() {
 
       {/* CTA */}
       <section id="pricing" className="section">
-        <div id="cta" className="container cta">
-          <h2>Send your next quote before the client&apos;s coffee cools</h2>
-          <p>
-            Try the demo workspace with a sample catalog, or talk to us about plans for your team.
-            Pricing: from ₹999/month.
-          </p>
-          <div className="btn-row center">
-            <a href="#top" className="btn btn-white">Explore the demo</a>
-            <a href="#top" className="btn btn-ghost-light">Sign in</a>
+        <div id="cta" className="container">
+          <div className="cta">
+            <div className="cta-glow" aria-hidden="true" />
+            <h2>Send your next quote before the client&apos;s coffee <em className="serif">cools.</em></h2>
+            <p>
+              Try the demo workspace with a sample catalog, or talk to us about plans for your team.
+            </p>
+            <p className="price-tag">Pricing: <strong>from ₹999/month.</strong></p>
+            <div className="btn-row center">
+              <a href="#top" className="btn btn-light btn-lg">Explore the demo</a>
+              <a href="#top" className="btn btn-outline-light btn-lg">Sign in</a>
+            </div>
           </div>
         </div>
       </section>

@@ -9,7 +9,7 @@ const columns = [
 export default function Footer() {
   return (
     <footer className="footer">
-      <div className="container stack">
+      <div className="container">
         <div className="footer-top">
           <div className="footer-brand">
             <p className="footer-logo">QuoteDesk</p>
@@ -28,7 +28,11 @@ export default function Footer() {
             </div>
           ))}
         </div>
-        <p className="footer-bottom">© {new Date().getFullYear()} QuoteDesk. All rights reserved.</p>
+        <p className="footer-word" aria-hidden="true">QuoteDesk</p>
+        <div className="footer-bottom">
+          <p>© {new Date().getFullYear()} QuoteDesk. All rights reserved.</p>
+          <p>Made for web hosts &amp; agencies.</p>
+        </div>
       </div>
     </footer>
   );
