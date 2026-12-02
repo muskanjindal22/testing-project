@@ -37,7 +37,7 @@ const stages = [
 ];
 
 const memory = [
-  { value: "[N]", label: "tasks in the starter catalog" },
+  { value: "29", label: "tasks in the starter catalog" },
   { value: "0.5h", label: "estimate steps" },
   { value: "6", label: "pipeline stages" },
   { value: "3", label: "team roles" },
@@ -95,7 +95,7 @@ export default function Home() {
             <div className="preview-head">
               <div>
                 <p className="small muted">Accepted this month · sample</p>
-                <p className="preview-total">[$ TOTAL]</p>
+                <p className="preview-total">₹38,450</p>
               </div>
               <span className="pill-green">4 accepted</span>
             </div>
@@ -229,7 +229,7 @@ export default function Home() {
           <h2>Send your next quote before the client&apos;s coffee cools</h2>
           <p>
             Try the demo workspace with a sample catalog, or talk to us about plans for your team.
-            Pricing: [YOUR PRICE].
+            Pricing: from ₹999/month.
           </p>
           <div className="btn-row center">
             <a href="#top" className="btn btn-white">Explore the demo</a>
